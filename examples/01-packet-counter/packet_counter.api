@@ -1,0 +1,27 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright (c) 2026 VPP Teaching Project
+ *
+ * packet_counter.api —— Packet Counter 插件的 Binary API 消息定义
+ *
+ * 标准 dump/details 配对模式（VPP 25.02 vppapigen 要求）：
+ *   - packet_counter_dump：请求消息
+ *   - packet_counter_details：每条协议的详情
+ *   - packet_counter_dump_reply：dump 结束标记
+ */
+
+/* 请求：dump 所有协议的计数 */
+define packet_counter_dump
+{
+  u32 client_index;
+  u32 context;
+};
+
+/* 每种协议一条 details 消息 */
+define packet_counter_details
+{
+  u32 context;
+  i32 retval;
+  u8 proto;        /**< 协议号：0=IPv4, 1=IPv6, 2=ARP, 3=Other */
+  u64 packets;     /**< 该协议的聚合计数 */
+};

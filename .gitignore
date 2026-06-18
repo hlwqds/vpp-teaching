@@ -1,0 +1,17 @@
+# Build artifacts
+*.o
+*.so
+*.a
+
+# Editor
+*.swp
+*~
+.vscode/
+
+# Runtime
+excalidraw.log
+__pycache__/
+*.pyc
+
+# VPP build artifacts
+build-root/
